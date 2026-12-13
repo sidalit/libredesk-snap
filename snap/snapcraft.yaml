@@ -15,6 +15,7 @@ description: |
   For a new database with the pg_trgm extension available, run:
 
      sudo libredesk --install --idempotent-install
+     sudo libredesk --upgrade --yes
      sudo libredesk --set-system-user-password
      sudo snap start --enable libredesk.daemon
 license: AGPL-3.0-only
@@ -83,6 +84,7 @@ parts:
           -e 's/^address = "redis:6379"$/address = "127.0.0.1:6379"/' \
           -e 's/^password = "libredesk"$/password = ""/' \
           -e 's/^log_level = "debug"$/log_level = "info"/' \
+          -e 's/^env = "dev"$/env = "prod"/' \
           -e 's/^check_updates = true$/check_updates = false/' \
           config.sample.toml > "$CRAFT_PART_INSTALL/share/libredesk/config.sample.toml"
 

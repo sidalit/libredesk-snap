@@ -33,6 +33,7 @@ Set your PostgreSQL and Redis connection details. PostgreSQL 13 or later is requ
 
 ```bash
 sudo libredesk --install --idempotent-install
+sudo libredesk --upgrade --yes
 sudo libredesk --set-system-user-password
 sudo snap start --enable libredesk.daemon
 ```
