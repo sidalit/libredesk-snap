@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+umask 077
+
+mkdir -p "$SNAP_COMMON/uploads"
+config="$SNAP_COMMON/config.toml"
+if [ -e "$config" ]; then
+    exit 0
+fi
+
+read -r uuid < /proc/sys/kernel/random/uuid
+key=$(printf '%s' "$uuid" | tr -d '-')
+temp=$(mktemp "$SNAP_COMMON/config.toml.XXXXXX")
+trap 'rm -f "$temp"' EXIT
+sed "s/^encryption_key = .*/encryption_key = \"$key\"/" \
+    "$SNAP/share/libredesk/config.sample.toml" > "$temp"
+mv "$temp" "$config"

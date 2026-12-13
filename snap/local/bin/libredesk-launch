@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+cd "$SNAP_COMMON"
+exec "$SNAP/bin/libredesk" "$@"

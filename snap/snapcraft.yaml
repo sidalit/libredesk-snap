@@ -1,0 +1,91 @@
+name: libredesk
+base: core26
+version: '2.10.0'
+title: Libredesk
+icon: snap/gui/libredesk.png
+summary: Self-hosted customer support desk with a shared inbox
+description: |
+  Manage customer conversations from email, live chat and WhatsApp in one
+  self-hosted support desk. Libredesk includes a web dashboard, live chat
+  widget, knowledge base and integrations.
+
+  Configure PostgreSQL and Redis in /var/snap/libredesk/common/config.toml
+  before enabling the service. The default web address is 127.0.0.1:9000.
+
+  For a new database with the pg_trgm extension available, run:
+
+     sudo libredesk --install --idempotent-install
+     sudo libredesk --set-system-user-password
+     sudo snap start --enable libredesk.daemon
+license: AGPL-3.0-only
+grade: stable
+confinement: strict
+website: https://libredesk.io/
+source-code:
+  - https://github.com/abhinavxd/libredesk
+  - https://github.com/sidalit/libredesk-snap
+issues:
+  - https://github.com/abhinavxd/libredesk/issues
+  - https://github.com/sidalit/libredesk-snap/issues
+contact: https://github.com/sidalit/libredesk-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  libredesk:
+    command: bin/libredesk-launch
+    plugs:
+      - network
+      - network-bind
+  daemon:
+    command: bin/libredesk-launch
+    daemon: simple
+    install-mode: disable
+    restart-condition: on-failure
+    plugs:
+      - network
+      - network-bind
+
+parts:
+  libredesk:
+    plugin: nil
+    source: https://github.com/abhinavxd/libredesk.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    build-snaps:
+      - go/1.27/stable
+      - node/26/stable
+    build-environment:
+      - CI: 'true'
+      - CGO_ENABLED: '0'
+      - GOTOOLCHAIN: auto
+      - GOFLAGS: -trimpath
+    build-packages:
+      - make
+    override-build: |
+      package_manager=$(node -p 'require("./frontend/package.json").packageManager')
+      npm install --global --no-audit --prefix "$CRAFT_PART_BUILD/pnpm" "$package_manager"
+      export PATH="$CRAFT_PART_BUILD/pnpm/bin:$PATH"
+
+      case "$SNAPCRAFT_PROJECT_VERSION" in
+        git-*) version="v0.0.0-$SNAPCRAFT_PROJECT_VERSION" ;;
+        *) version="v$SNAPCRAFT_PROJECT_VERSION" ;;
+      esac
+      make -j1 LIBREDESK_VERSION="$version" build
+
+      install -Dm755 libredesk "$CRAFT_PART_INSTALL/bin/libredesk"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/share/doc/libredesk/LICENSE"
+      install -d "$CRAFT_PART_INSTALL/share/libredesk"
+      sed -e 's/^address = "0\.0\.0\.0:9000"$/address = "127.0.0.1:9000"/' \
+          -e 's/^host = "db"$/host = "127.0.0.1"/' \
+          -e 's/^address = "redis:6379"$/address = "127.0.0.1:6379"/' \
+          -e 's/^password = "libredesk"$/password = ""/' \
+          -e 's/^log_level = "debug"$/log_level = "info"/' \
+          -e 's/^check_updates = true$/check_updates = false/' \
+          config.sample.toml > "$CRAFT_PART_INSTALL/share/libredesk/config.sample.toml"
+
+  launcher:
+    plugin: dump
+    source: snap/local
