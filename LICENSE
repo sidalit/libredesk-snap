@@ -21,5 +21,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 This license covers only the snap packaging files in this repository.
-The application, its dependencies and the base snap keep their own licenses.
+Libredesk itself, its dependencies and the base snap keep their own licenses.
 The upstream application icons are not covered by this packaging license.
