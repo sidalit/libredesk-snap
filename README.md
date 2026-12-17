@@ -69,4 +69,4 @@ snapcraft pack
 
 ## License
 
-Snap packaging is licensed under [MIT](LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/libredesk-snap/blob/main/LICENSE).
