@@ -64,8 +64,8 @@ snapcraft pack
 
 ## Support
 
-- [Report a snap issue](https://github.com/sidalit/libredesk-snap/issues).
-- [Report an application bug](https://github.com/abhinavxd/libredesk/issues).
+- **Installation or snap issues:** [open a packaging issue](https://github.com/sidalit/libredesk-snap/issues).
+- **Application bugs:** [report them upstream](https://github.com/abhinavxd/libredesk/issues).
 
 ## License
 
