@@ -5,19 +5,30 @@ title: Libredesk
 icon: snap/gui/libredesk.png
 summary: Self-hosted customer support desk with a shared inbox
 description: |
-  Manage customer conversations from email, live chat and WhatsApp in one
-  self-hosted support desk. Libredesk includes a web dashboard, live chat
-  widget, knowledge base and integrations.
+  Libredesk is a self-hosted customer support desk that brings email, live
+  chat and WhatsApp conversations into one shared inbox. It includes a web
+  dashboard, live chat widget, knowledge base and integrations.
 
-  Configure PostgreSQL and Redis in /var/snap/libredesk/common/config.toml
-  before enabling the service. The default web address is 127.0.0.1:9000.
+  **Getting started**
 
-  For a new database with the pg_trgm extension available, run:
+  Libredesk needs a Redis server and a PostgreSQL 13 or later database with
+  the pg_trgm extension available. Set their connection details in
+  /var/snap/libredesk/common/config.toml, then run:
 
      sudo libredesk --install --idempotent-install
      sudo libredesk --upgrade --yes
      sudo libredesk --set-system-user-password
      sudo snap start --enable libredesk.daemon
+
+  Open 127.0.0.1:9000 in a browser and sign in as System.
+
+  **Access**
+
+  The dashboard is reachable from this machine only. To open it to your
+  network, set address to 0.0.0.0:9000 under [app.server] in config.toml,
+  then run:
+
+     sudo snap restart libredesk.daemon
 license: AGPL-3.0-only
 grade: stable
 confinement: strict
